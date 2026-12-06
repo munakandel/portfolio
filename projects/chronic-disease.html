@@ -37,7 +37,7 @@
     <p class="lede">With my teammate Siyapze Ngongo Mafeu Pousseu, I combined nine chronic conditions from the CDC’s PLACES data into one risk score for every census tract in the country, then trained five models in SAS® Viya to predict which communities are high risk. It made us finalists in the SAS® Curiosity Cup 2026 and became a paper at an IEEE BigData 2026 workshop.</p>
     <ul class="numbers"><li><b>0.977</b><span>AUC for the winning gradient boosting model</span></li><li><b>78,815</b><span>census tracts scored</span></li><li><b>1,303</b><span>emerging hotspots: tracts that look low risk today but the model flags as rising</span></li></ul>
     <p class="links">
-      <a class="btn btn-solid" href="https://munakandel.github.io/Chronic-disease-Risk-Mapping/" target="_blank" rel="noopener">Explore every tract</a>
+      <a class="btn btn-solid" href="https://munakandel.github.io/Chronic-disease-Risk-Mapping/" target="_blank" rel="noopener">Explore the risk map</a>
       <a class="btn" href="https://github.com/munakandel/Chronic-disease-Risk-Mapping" target="_blank" rel="noopener">View the code</a>
       <span class="updated" data-updated></span>
     </p>
@@ -73,7 +73,7 @@
   </section>
   <section class="built">
     <h2>How I built it</h2>
-    <ul><li>Scored nine conditions per tract by national percentile into a Chronic Disease Index from 0 to 18, binned into low, medium and high.</li><li>Treated missing social data as a signal, imputed within clusters, and trained five classifiers in SAS® Viya Model Studio.</li><li>Joined predictions to census tract shapes and mapped them, including a layer of emerging hotspots.</li></ul>
+    <ul><li>Scored nine conditions per tract by national percentile into a Chronic Disease Index from 0 to 18, binned into low, medium and high.</li><li>Treated missing social data as a signal, imputed within clusters, and trained five classifiers in SAS® Viya Model Studio.</li><li>Joined predictions to census tract shapes and mapped them, including a layer of emerging hotspots.</li><li>Built a web explorer anyone can use: pick a state, click a county, and see the predicted risk for each of its neighborhoods.</li></ul>
     <p class="stack"><b>Tools:</b> Python, SAS® Viya, GIS</p>
   </section>
   <a class="next" href="pizza-sales.html"><span>Next project</span><b>Pizza sales dashboard</b></a>
