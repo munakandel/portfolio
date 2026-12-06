@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pizza Sales 2015 | Muna Kandel</title>
+<meta name="description" content="Interactive dashboard of a year of pizza orders: revenue, busiest hours, best and worst sellers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: a working sales dashboard, plain and exact.
+IDEA: the till report a pizzeria owner reads on Monday morning.
+PICTURE: monthly revenue line first, then when people order and what they order.
+COLOUR and TYPE: flour-white ground, tomato red for the one data series, basil for the active filter; Archivo throughout.
+LAYOUT: filters in one row, five figures, then charts in a two-column grid that stacks on phones.
+*/
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#FBFAF7,#18191A);
+  --panel:light-dark(#FFFFFF,#222426);
+  --ink:light-dark(#1F2023,#EDEDEA);
+  --muted:light-dark(#6A6C70,#A3A5A8);
+  --line:light-dark(#E6E3DC,#36393C);
+  --grid:light-dark(#EFEDE7,#2C2F31);
+  --tomato:light-dark(#C8372D,#E5574B);
+  --tomato-soft:light-dark(#F3D3CF,#5A2A26);
+  --basil:light-dark(#2F6B3A,#7DBA86);
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Archivo",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(18px,3vw,36px) max(4vw,16px) 48px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px;margin-bottom:20px}
+h1{font-size:clamp(28px,3.6vw,40px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}
+.sub{color:var(--muted);margin:6px 0 0}
+.by{font-size:13px;color:var(--muted)}
+.by a{color:var(--ink)}
+.filters{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding:14px 0;border-block:1px solid var(--line);margin-bottom:22px}
+.fg{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.fg>span{font-size:13px;color:var(--muted);margin-right:4px}
+.chip{font:500 14px/1 "Archivo",sans-serif;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:9px 12px;border-radius:999px;cursor:pointer;min-height:36px}
+.chip[aria-pressed=true]{background:var(--basil);border-color:var(--basil);color:var(--bg)}
+select{font:500 14px "Archivo",sans-serif;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);min-height:36px}
+.reset{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit;font-size:14px}
+:focus-visible{outline:2px solid var(--basil);outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi b{display:block;font-size:clamp(22px,2.4vw,30px);font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi span{font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 18px 14px}
+.card.wide{grid-column:1/-1}
+.card h2{font-size:17px;margin:0;font-weight:700}
+.card p.note{margin:2px 0 12px;color:var(--muted);font-size:13px}
+.fig{position:relative;height:260px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cols{display:flex;align-items:flex-end;gap:2px;height:200px;border-bottom:1px solid var(--line);position:relative}
+.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;cursor:default}
+.col i{display:block;background:var(--tomato);border-radius:4px 4px 0 0;min-height:1px}
+.col:hover i,.col:focus i{background:var(--basil)}
+.xl{display:flex;gap:2px;margin-top:6px}
+.xl span{flex:1;text-align:center;font-size:12px;color:var(--muted)}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:14px}
+.bar .lab{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .trk{height:14px}
+.bar .trk i{display:block;height:100%;background:var(--tomato);border-radius:0 4px 4px 0}
+.bar:hover .trk i{background:var(--basil)}
+.bar .val{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+.toggle{display:inline-flex;gap:4px;margin:0 0 12px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.split h3{font-size:14px;margin:0 0 10px;color:var(--muted);font-weight:600}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:7px 10px;border-radius:8px;opacity:0;transition:opacity .1s;z-index:9;white-space:nowrap}
+.tip.on{opacity:1}
+details{margin-top:18px;font-size:14px}
+summary{cursor:pointer;color:var(--muted)}
+table{border-collapse:collapse;width:100%;margin-top:10px;font-size:13px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+footer{margin-top:28px;color:var(--muted);font-size:13px}
+.loading{color:var(--muted);padding:40px 0}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi:last-child{grid-column:1/-1}.grid{grid-template-columns:minmax(0,1fr)}.split{grid-template-columns:1fr}}
+@media(max-width:520px){.bar{grid-template-columns:minmax(0,7em) minmax(0,1fr) 4.8em;font-size:13px}.xl span:nth-child(even){visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.tip{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Pizza sales, 2015</h1>
+      <p class="sub">48,620 order lines from one pizzeria. Filter by category, size or month.</p>
+    </div>
+    <p class="by">Analysis by <a href="https://munakandel.com.np" target="_top">Muna Kandel</a> · <a href="https://github.com/munakandel/Pizza-Sales-Analysis" target="_blank" rel="noopener">Source</a></p>
+  </header>
+
+  <div class="filters" role="group" aria-label="Filters">
+    <div class="fg" id="f-cat"><span>Category</span></div>
+    <div class="fg" id="f-size"><span>Size</span></div>
+    <div class="fg"><span>Months</span>
+      <select id="m-from" aria-label="From month"></select>
+      <select id="m-to" aria-label="To month"></select>
+    </div>
+    <button class="reset" id="reset" type="button">Clear filters</button>
+  </div>
+
+  <div id="app" class="loading">Loading 48,620 orders…</div>
+</div>
+<div class="tip" id="tip" role="status"></div>
+
+<script>
+{
+const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const DAYS=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=v=>"$"+(v>=1e6?(v/1e6).toFixed(2)+"M":v>=1e4?(v/1e3).toFixed(1)+"K":v.toLocaleString("en-US",{maximumFractionDigits:0}));
+const money2=v=>"$"+v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const num=v=>v.toLocaleString("en-US");
+const tip=$("#tip");
+const showTip=(e,html)=>{tip.innerHTML=html;tip.classList.add("on");const r=tip.getBoundingClientRect();let x=e.clientX+14,y=e.clientY-r.height-10;if(x+r.width>innerWidth-8)x=e.clientX-r.width-14;if(y<8)y=e.clientY+16;tip.style.left=x+"px";tip.style.top=y+"px"};
+const hideTip=()=>tip.classList.remove("on");
+
+let D, state={cats:new Set(),sizes:new Set(),from:0,to:11,metric:"rev"};
+
+fetch("data.json").then(r=>r.json()).then(d=>{D=d;init()}).catch(()=>{$("#app").textContent="The data file didn't load. Refresh the page to try again."});
+
+function init(){
+  const start=new Date(D.start+"T00:00:00");
+  D.month=[];D.wd=[];
+  for(let i=0;i<366;i++){const dt=new Date(start);dt.setDate(start.getDate()+i);D.month.push(dt.getMonth());D.wd.push((dt.getDay()+6)%7)}
+  $("#f-cat").insertAdjacentHTML("beforeend",D.cats.map((c,i)=>`<button class="chip" type="button" aria-pressed="false" data-cat="${i}">${esc(c)}</button>`).join(""));
+  $("#f-size").insertAdjacentHTML("beforeend",D.sizes.map((s,i)=>`<button class="chip" type="button" aria-pressed="false" data-size="${i}">${esc(s)}</button>`).join(""));
+  const opts=MONTHS.map((m,i)=>`<option value="${i}">${m}</option>`).join("");
+  $("#m-from").innerHTML=opts;$("#m-to").innerHTML=opts;$("#m-to").value=11;
+  document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>toggle(state.cats,+b.dataset.cat,b));
+  document.querySelectorAll("[data-size]").forEach(b=>b.onclick=()=>toggle(state.sizes,+b.dataset.size,b));
+  $("#m-from").onchange=e=>{state.from=+e.target.value;if(state.to<state.from){state.to=state.from;$("#m-to").value=state.to}render()};
+  $("#m-to").onchange=e=>{state.to=+e.target.value;if(state.from>state.to){state.from=state.to;$("#m-from").value=state.from}render()};
+  $("#reset").onclick=()=>{state.cats.clear();state.sizes.clear();state.from=0;state.to=11;$("#m-from").value=0;$("#m-to").value=11;document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed","false"));render()};
+  $("#app").className="";
+  render();
+}
+function toggle(set,v,btn){set.has(v)?set.delete(v):set.add(v);btn.setAttribute("aria-pressed",set.has(v));render()}
+
+function aggregate(){
+  const A={rev:0,qty:0,orders:new Set(),byMonth:Array(12).fill(0),byMonthOrders:Array.from({length:12},()=>new Set()),byHour:{},byDay:Array.from({length:7},()=>new Set()),byCat:Array(D.cats.length).fill(0),bySize:Array(D.sizes.length).fill(0),pizza:D.names.map(()=>({rev:0,qty:0,orders:new Set()}))};
+  for(const [o,day,h,p,s,q,t] of D.rows){
+    const m=D.month[day];
+    if(m<state.from||m>state.to)continue;
+    const c=D.nameCat[p];
+    if(state.cats.size&&!state.cats.has(c))continue;
+    if(state.sizes.size&&!state.sizes.has(s))continue;
+    A.rev+=t;A.qty+=q;A.orders.add(o);
+    A.byMonth[m]+=t;A.byMonthOrders[m].add(o);
+    (A.byHour[h]??=new Set()).add(o);
+    A.byDay[D.wd[day]].add(o);
+    A.byCat[c]+=t;A.bySize[s]+=t;
+    const P=A.pizza[p];P.rev+=t;P.qty+=q;P.orders.add(o);
+  }
+  return A;
+}
+
+function render(){
+  const A=aggregate(), n=A.orders.size;
+  if(!n){$("#app").innerHTML=`<p class="loading">No orders match these filters. <button class="reset" type="button" onclick="document.getElementById('reset').click()">Clear filters</button></p>`;return}
+  const hours=[];for(let h=9;h<=23;h++)hours.push([h,(A.byHour[h]||new Set()).size]);
+  const days=A.byDay.map((s,i)=>[DAYS[i],s.size]);
+  const pz=A.pizza.map((p,i)=>({name:D.names[i],cat:D.cats[D.nameCat[i]],rev:p.rev,qty:p.qty,ord:p.orders.size})).filter(p=>p.qty>0);
+  const key=state.metric, fmt=key==="rev"?money:num;
+  const sorted=[...pz].sort((a,b)=>b[key]-a[key]);
+  const top=sorted.slice(0,5), bottom=sorted.slice(-5).reverse();
+  const item=p=>({label:p.name,v:p[key],val:fmt(p[key]),tip:`${p.name} (${p.cat}): ${money2(p.rev)}, ${num(p.qty)} sold, ${num(p.ord)} orders`});
+  const share=(arr,labels)=>{const tot=arr.reduce((a,b)=>a+b,0);return arr.map((v,i)=>({label:labels[i],v,pct:tot?v/tot*100:0})).filter(x=>x.v>0)};
+  $("#app").innerHTML=`
+  <div class="kpis">
+    <div class="kpi"><b>${money(A.rev)}</b><span>Revenue</span></div>
+    <div class="kpi"><b>${num(n)}</b><span>Orders</span></div>
+    <div class="kpi"><b>${num(A.qty)}</b><span>Pizzas sold</span></div>
+    <div class="kpi"><b>${money2(A.rev/n)}</b><span>Average order</span></div>
+    <div class="kpi"><b>${(A.qty/n).toFixed(2)}</b><span>Pizzas per order</span></div>
+  </div>
+  <div class="grid">
+    <section class="card wide"><h2>Revenue by month</h2><p class="note">${peakNote(A)}</p><div class="fig" id="line"></div></section>
+    <section class="card"><h2>Orders by hour of day</h2><p class="note">${hourNote(hours)}</p>${cols(hours.map(([h,v])=>[h<12?h+"am":h===12?"12pm":(h-12)+"pm",v]),"orders",h=>h==="12pm"?"Noon":h)}</section>
+    <section class="card"><h2>Orders by day of week</h2><p class="note">${dayNote(days)}</p>${cols(days,"orders")}</section>
+    <section class="card"><h2>Revenue by category</h2><p class="note">Share of revenue in the current filter.</p>${bars(share(A.byCat,D.cats).map(x=>({label:x.label,v:x.v,val:x.pct.toFixed(1)+"%",tip:`${x.label}: ${money2(x.v)} (${x.pct.toFixed(1)}%)`})))}</section>
+    <section class="card"><h2>Revenue by size</h2><p class="note">Share of revenue in the current filter.</p>${bars(share(A.bySize,D.sizes).map(x=>({label:x.label,v:x.v,val:x.pct.toFixed(1)+"%",tip:`Size ${x.label}: ${money2(x.v)} (${x.pct.toFixed(1)}%)`})))}</section>
+    <section class="card wide"><h2>Best and worst sellers</h2>
+      <div class="toggle" role="group" aria-label="Rank pizzas by">${[["rev","Revenue"],["qty","Pizzas sold"],["ord","Orders"]].map(([k,l])=>`<button class="chip" type="button" data-metric="${k}" aria-pressed="${k===key}">${l}</button>`).join("")}</div>
+      ${pz.length>10?`<div class="split">
+        <div><h3>Top 5</h3>${bars(top.map(item))}</div>
+        <div><h3>Bottom 5</h3>${bars(bottom.map(item),top[0][key])}</div>
+      </div>`:bars(sorted.map(item))}
+      <details><summary>All ${pz.length} pizzas as a table</summary><div class="scroll"><table><thead><tr><th>Pizza</th><th>Category</th><th class="n">Revenue</th><th class="n">Sold</th><th class="n">Orders</th></tr></thead><tbody>${sorted.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.cat)}</td><td class="n">${money2(p.rev)}</td><td class="n">${num(p.qty)}</td><td class="n">${num(p.ord)}</td></tr>`).join("")}</tbody></table></div></details>
+    </section>
+  </div>
+  <footer>Data: public pizza sales dataset, Jan 1 – Dec 31, 2015. Originally analysed in SQL and Power BI.</footer>`;
+  document.querySelectorAll("[data-metric]").forEach(b=>b.onclick=()=>{state.metric=b.dataset.metric;render()});
+  wireTips();
+  drawLine(A);
+}
+
+function peakNote(A){const ms=A.byMonth.map((v,i)=>[v,i]).filter((_,i)=>i>=state.from&&i<=state.to);const hi=ms.reduce((a,b)=>b[0]>a[0]?b:a),lo=ms.reduce((a,b)=>b[0]<a[0]?b:a);return ms.length>1?`Best month ${MONTHS[hi[1]]} (${money(hi[0])}), weakest ${MONTHS[lo[1]]} (${money(lo[0])}).`:`${MONTHS[hi[1]]}: ${money(hi[0])}.`}
+function hourNote(h){const t=[...h].sort((a,b)=>b[1]-a[1]);const f=x=>x<=12?(x===12?"noon":x+"am"):(x-12)+"pm";return `Busiest at ${f(t[0][0])} and ${f(t[1][0])}.`}
+function dayNote(d){const t=[...d].sort((a,b)=>b[1]-a[1]);return `${t[0][0]} is the busiest day, ${t[6][0]} the quietest.`}
+
+function cols(data,unit,lab=x=>x){const max=Math.max(...data.map(d=>d[1]))||1;
+  return `<div class="cols">${data.map(([k,v])=>`<div class="col" tabindex="0" data-tip="${esc(lab(String(k)))}: ${num(v)} ${unit}"><i style="height:${v/max*100}%"></i></div>`).join("")}</div><div class="xl">${data.map(([k])=>`<span>${esc(k)}</span>`).join("")}</div>`}
+function bars(items,maxOverride){const max=maxOverride||Math.max(...items.map(i=>i.v))||1;
+  return `<div class="bars">${items.map(i=>`<div class="bar" tabindex="0" data-tip="${esc(i.tip)}"><span class="lab">${esc(i.label)}</span><span class="trk"><i style="width:${Math.max(.5,i.v/max*100)}%"></i></span><span class="val">${esc(i.val)}</span></div>`).join("")}</div>`}
+
+function wireTips(){document.querySelectorAll("[data-tip]").forEach(el=>{
+  el.addEventListener("pointermove",e=>showTip(e,esc(el.dataset.tip)));
+  el.addEventListener("pointerleave",hideTip);
+  el.addEventListener("focus",()=>{const r=el.getBoundingClientRect();showTip({clientX:r.left+r.width/2,clientY:r.top},esc(el.dataset.tip))});
+  el.addEventListener("blur",hideTip);
+})}
+
+let lineRO;
+function drawLine(A){
+  const box=$("#line");
+  const draw=()=>{
+    const W=box.clientWidth,H=box.clientHeight,ml=W<520?44:56,mr=12,mt=10,mb=26;
+    const idx=[];for(let i=state.from;i<=state.to;i++)idx.push(i);
+    const vals=idx.map(i=>A.byMonth[i]);
+    const raw=Math.max(...vals)*1.08||1,mag=10**Math.floor(Math.log10(raw)),max=Math.ceil(raw/mag*2)/2*mag;
+    const x=i=>idx.length===1?ml+(W-ml-mr)/2:ml+(i-idx[0])/(idx.length-1)*(W-ml-mr);
+    const y=v=>mt+(1-v/max)*(H-mt-mb);
+    const ticks=[0,.25,.5,.75,1].map(f=>max*f);
+    let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Monthly revenue line">`;
+    s+=ticks.map(t=>`<line x1="${ml}" x2="${W-mr}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)"/><text x="${ml-8}" y="${y(t)+4}" text-anchor="end" font-size="12" fill="var(--muted)">${money(t)}</text>`).join("");
+    s+=idx.map(i=>(W>=520||i%2===0)?`<text x="${x(i)}" y="${H-6}" text-anchor="middle" font-size="12" fill="var(--muted)">${MONTHS[i]}</text>`:"").join("");
+    s+=`<polyline fill="none" stroke="var(--tomato)" stroke-width="2" stroke-linejoin="round" points="${idx.map(i=>x(i)+","+y(A.byMonth[i])).join(" ")}"/>`;
+    s+=idx.map(i=>`<circle cx="${x(i)}" cy="${y(A.byMonth[i])}" r="4" fill="var(--tomato)" stroke="var(--panel)" stroke-width="2"/>`).join("");
+    s+=`<line id="xh" y1="${mt}" y2="${H-mb}" stroke="var(--muted)" stroke-dasharray="3 3" opacity="0"/><rect x="${ml}" y="0" width="${W-ml-mr}" height="${H}" fill="transparent" id="hit"/></svg>`;
+    box.innerHTML=s;
+    const hit=box.querySelector("#hit"),xh=box.querySelector("#xh");
+    hit.addEventListener("pointermove",e=>{const r=box.getBoundingClientRect();const px=e.clientX-r.left;let best=idx[0];for(const i of idx)if(Math.abs(x(i)-px)<Math.abs(x(best)-px))best=i;xh.setAttribute("x1",x(best));xh.setAttribute("x2",x(best));xh.setAttribute("opacity",1);showTip(e,`${MONTHS[best]} 2015: ${money2(A.byMonth[best])}, ${num(A.byMonthOrders[best].size)} orders`)});
+    hit.addEventListener("pointerleave",()=>{xh.setAttribute("opacity",0);hideTip()});
+  };
+  lineRO?.disconnect();lineRO=new ResizeObserver(draw);lineRO.observe(box);
+}
+}
+</script>
+</body>
+</html>
