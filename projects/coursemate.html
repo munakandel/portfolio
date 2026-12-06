@@ -15,7 +15,7 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preload" href="../fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/site.css?v=20">
+<link rel="stylesheet" href="../css/site.css?v=21">
 </head>
 <body data-root="../">
 <a class="skip" href="#main">Skip to content</a>
@@ -32,15 +32,17 @@
 <main id="main" class="project" data-repo="coursemate">
   <p class="crumb"><a href="../#work">Projects</a></p>
   <header class="project-head">
+    <div class="ph-main">
     <p class="card-kind">Live app · Team project</p>
     <h1>CourseMate, a teaching assistant that only answers from your slides</h1>
     <p class="lede">A team project for my master’s degree. Students upload course PDFs and slides, ask questions, and get answers as flashcards that cite the page they came from. If the answer isn’t in the material, CourseMate says so instead of guessing. The online version runs entirely in your browser, language model included, so your files never leave your computer.</p>
-    <ul class="numbers"><li><b>5</b><span>steps from question to checked flashcards</span></li><li><b>11</b><span>sample AI lectures ready to try</span></li><li><b>1.7 GB</b><span>model download, once, in Chrome or Edge</span></li></ul>
     <p class="links">
       <a class="btn btn-solid" href="https://munakandel.github.io/coursemate/" target="_blank" rel="noopener">Try CourseMate</a>
       <a class="btn" href="https://github.com/munakandel/coursemate" target="_blank" rel="noopener">View the code</a>
       <span class="updated" data-updated></span>
     </p>
+    </div>
+    <ul class="numbers" aria-label="Key numbers"><li><b>5</b><span>steps from question to checked flashcards</span></li><li><b>11</b><span>sample AI lectures ready to try</span></li><li><b>1.7 GB</b><span>model download, once, in Chrome or Edge</span></li></ul>
   </header>
   <section class="project-body" id="coursemate">
     <figure class="shot"><img src="../assets/cards/coursemate.jpg" alt="CourseMate with sample lectures attached" loading="lazy"></figure>
@@ -56,15 +58,15 @@
   <section class="built">
     <h2>How I built it</h2>
     <ul><li>Retrieval combines keyword search (BM25) and bge-small embeddings, then refuses when nothing in the slides is close enough.</li><li>A local model writes a short explanation first, then flashcards that must cite numbered passages; a second check drops cards the cited text doesn’t support.</li><li>For the online demo, the backend pipeline was ported to JavaScript and runs with WebLLM and Transformers.js in the browser.</li></ul>
-    <p class="stack"><b>Tools:</b> RAG, bge-small, Qwen 2.5, WebLLM, React</p>
+    <p class="stack"><span>RAG</span><span>bge-small</span><span>Qwen 2.5</span><span>WebLLM</span><span>React</span></p>
   </section>
-  <a class="next" href="hurricane-tweets.html"><span>Next project</span><b>Finding the cries for help in a hurricane’s worth of tweets</b></a>
+  <a class="next" href="hurricane-tweets.html"><span>Next project</span><b>Finding the cries for help in a hurricane’s worth of tweets</b><i aria-hidden="true">→</i></a>
 </main>
 
 <footer class="foot">
   <p class="foot-note">© <span id="year">2026</span> Muna Kandel</p>
 </footer>
 <script src="../js/topojson-client.min.js" defer></script>
-<script src="../js/site.js?v=20" defer></script>
+<script src="../js/site.js?v=21" defer></script>
 </body>
 </html>

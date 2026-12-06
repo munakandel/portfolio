@@ -15,7 +15,7 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preload" href="../fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/site.css?v=20">
+<link rel="stylesheet" href="../css/site.css?v=21">
 </head>
 <body data-root="../">
 <a class="skip" href="#main">Skip to content</a>
@@ -32,15 +32,17 @@
 <main id="main" class="project" data-repo="nepali-sign-language">
   <p class="crumb"><a href="../#work">Projects</a></p>
   <header class="project-head">
+    <div class="ph-main">
     <p class="card-kind">Live app</p>
     <h1>Nepali Sign Language, read from your webcam</h1>
     <p class="lede">Hold up a letter of the Nepali Sign Language alphabet and the model names it. It finds 21 points on your hand with MediaPipe, then a small neural network I trained decides which of the 49 letters you’re making. Everything runs inside your browser, so the video never leaves your computer.</p>
-    <ul class="numbers"><li><b data-nsl="acc">92%</b><span>accurate on signers it never saw in training</span></li><li><b>49</b><span>letters: 36 consonants and 13 vowels</span></li><li><b data-nsl="frames">11,885</b><span>video frames from 14 signers (NSL23 dataset)</span></li></ul>
     <p class="links">
       <a class="btn btn-solid" href="https://munakandel.github.io/nepali-sign-language/" target="_blank" rel="noopener">Open the app</a>
       <a class="btn" href="https://github.com/munakandel/nepali-sign-language" target="_blank" rel="noopener">View the code</a>
       <span class="updated" data-updated></span>
     </p>
+    </div>
+    <ul class="numbers" aria-label="Key numbers"><li><b data-nsl="acc">92%</b><span>accurate on signers it never saw in training</span></li><li><b>49</b><span>letters: 36 consonants and 13 vowels</span></li><li><b data-nsl="frames">11,885</b><span>video frames from 14 signers (NSL23 dataset)</span></li></ul>
   </header>
   <section class="project-body" id="nsl">
     <div class="ex-stage">
@@ -80,15 +82,15 @@
   <section class="built">
     <h2>How I built it</h2>
     <ul><li>Turned every video frame into 21 hand landmarks with MediaPipe, corrected for camera shape, mirrored left hands and normalized for hand size.</li><li>Trained a small neural network on 52 hand-shape features, testing it on signers left out of training so the score reflects new people.</li><li>Rebuilt the network in plain JavaScript so it runs in any browser with no server, and added a “save my sign” option that adapts to your hand.</li></ul>
-    <p class="stack"><b>Tools:</b> Python, MediaPipe, scikit-learn, JavaScript</p>
+    <p class="stack"><span>Python</span><span>MediaPipe</span><span>scikit-learn</span><span>JavaScript</span></p>
   </section>
-  <a class="next" href="hospital-finder.html"><span>Next project</span><b>Hospital Finder for Nepal</b></a>
+  <a class="next" href="hospital-finder.html"><span>Next project</span><b>Hospital Finder for Nepal</b><i aria-hidden="true">→</i></a>
 </main>
 
 <footer class="foot">
   <p class="foot-note">© <span id="year">2026</span> Muna Kandel</p>
 </footer>
 <script src="../js/topojson-client.min.js" defer></script>
-<script src="../js/site.js?v=20" defer></script>
+<script src="../js/site.js?v=21" defer></script>
 </body>
 </html>

@@ -15,7 +15,7 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preload" href="../fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/site.css?v=20">
+<link rel="stylesheet" href="../css/site.css?v=21">
 </head>
 <body data-root="../">
 <a class="skip" href="#main">Skip to content</a>
@@ -32,15 +32,17 @@
 <main id="main" class="project" data-repo="Emergency-Detection-and-Prioritization-from-Hurricane-Tweets">
   <p class="crumb"><a href="../#work">Projects</a></p>
   <header class="project-head">
+    <div class="ph-main">
     <p class="card-kind">Research · ACM ICAISE 2026</p>
     <h1>Finding the cries for help in a hurricane’s worth of tweets</h1>
     <p class="lede">During Hurricane Sandy, thousands of people posted requests for help in the same feed as news, jokes and offers of support. I built a pipeline that separates emergencies from everything else, ranks them by urgency, and pairs each one with an offer of help that matches it. The paper is accepted at ACM ICAISE 2026.</p>
-    <ul class="numbers"><li><b>13,858</b><span>Hurricane Sandy tweets</span></li><li><b data-em="f1">0.80</b><span>macro F1 for spotting emergencies, 0.11 above the best classic model</span></li><li><b data-em="speed">113</b><span>tweets a second on an ordinary CPU</span></li></ul>
     <p class="links">
       <a class="btn btn-solid" href="https://munakandel.github.io/Emergency-Detection-and-Prioritization-from-Hurricane-Tweets/" target="_blank" rel="noopener">Try it: paste a tweet</a>
       <a class="btn" href="https://github.com/munakandel/Emergency-Detection-and-Prioritization-from-Hurricane-Tweets" target="_blank" rel="noopener">View the code</a>
       <span class="updated" data-updated></span>
     </p>
+    </div>
+    <ul class="numbers" aria-label="Key numbers"><li><b>13,858</b><span>Hurricane Sandy tweets</span></li><li><b data-em="f1">0.80</b><span>macro F1 for spotting emergencies, 0.11 above the best classic model</span></li><li><b data-em="speed">113</b><span>tweets a second on an ordinary CPU</span></li></ul>
   </header>
   <section class="project-body" id="emergency">
     <div class="study-figs">
@@ -69,15 +71,15 @@
   <section class="built">
     <h2>How I built it</h2>
     <ul><li>Labeled tweets by role (emergency, offer, neutral) and content with zero-shot models, then removed noisy labels with CleanLab.</li><li>Fine-tuned BERT, RoBERTa, DistilBERT and DistilRoBERTa and compared them with TF-IDF baselines on held-out tweets.</li><li>Ranked emergencies with an urgency score (model confidence, severity keywords, first-person distress, sharing) and matched them to offers by semantic similarity.</li></ul>
-    <p class="stack"><b>Tools:</b> PyTorch, Hugging Face Transformers, CleanLab</p>
+    <p class="stack"><span>PyTorch</span><span>Hugging Face Transformers</span><span>CleanLab</span></p>
   </section>
-  <a class="next" href="chronic-disease.html"><span>Next project</span><b>Mapping America’s chronic disease burden</b></a>
+  <a class="next" href="chronic-disease.html"><span>Next project</span><b>Mapping America’s chronic disease burden</b><i aria-hidden="true">→</i></a>
 </main>
 
 <footer class="foot">
   <p class="foot-note">© <span id="year">2026</span> Muna Kandel</p>
 </footer>
 <script src="../js/topojson-client.min.js" defer></script>
-<script src="../js/site.js?v=20" defer></script>
+<script src="../js/site.js?v=21" defer></script>
 </body>
 </html>

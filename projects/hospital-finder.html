@@ -15,7 +15,7 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preload" href="../fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/site.css?v=20">
+<link rel="stylesheet" href="../css/site.css?v=21">
 </head>
 <body data-root="../">
 <a class="skip" href="#main">Skip to content</a>
@@ -32,15 +32,17 @@
 <main id="main" class="project" data-repo="hospital-recommendation-app-django">
   <p class="crumb"><a href="../#work">Projects</a></p>
   <header class="project-head">
+    <div class="ph-main">
     <p class="card-kind">Live app</p>
     <h1>Hospital Finder for Nepal</h1>
     <p class="lede">Describe your symptoms (“chest pain”, “toothache”, “my child has a fever”) or pick a specialty, and it lists the nearest suitable hospitals with distance, directions and a map. Each dot below is a hospital in the app.</p>
-    <ul class="numbers"><li><b data-hosp="count">1,663</b><span>hospitals across Nepal</span></li><li><b>14</b><span>specialties matched from everyday symptom words</span></li></ul>
     <p class="links">
       <a class="btn btn-solid" href="https://hospital-recommendation-app-4lee.onrender.com" target="_blank" rel="noopener">Open the app</a>
       <a class="btn" href="https://github.com/munakandel/hospital-recommendation-app-django" target="_blank" rel="noopener">View the code</a>
       <span class="updated" data-updated></span>
     </p>
+    </div>
+    <ul class="numbers" aria-label="Key numbers"><li><b data-hosp="count">1,663</b><span>hospitals across Nepal</span></li><li><b>14</b><span>specialties matched from everyday symptom words</span></li></ul>
   </header>
   <section class="project-body" id="hospital">
     <div class="ex-stage">
@@ -62,15 +64,15 @@
   <section class="built">
     <h2>How I built it</h2>
     <ul><li>Extended and deployed a team Django app on Render with a PostgreSQL database.</li><li>Added symptom matching, so “toothache” finds dental hospitals and a general complaint like fever shows general hospitals only.</li><li>Replaced sample data with real hospitals from OpenStreetMap, refreshed every week by a GitHub Action, and redesigned the app: a clean search card over a photo, one-tap symptom buttons, and results listed by distance on a live map.</li></ul>
-    <p class="stack"><b>Tools:</b> Django, PostgreSQL, Leaflet, GitHub Actions</p>
+    <p class="stack"><span>Django</span><span>PostgreSQL</span><span>Leaflet</span><span>GitHub Actions</span></p>
   </section>
-  <a class="next" href="coursemate.html"><span>Next project</span><b>CourseMate, a teaching assistant that only answers from your slides</b></a>
+  <a class="next" href="coursemate.html"><span>Next project</span><b>CourseMate, a teaching assistant that only answers from your slides</b><i aria-hidden="true">→</i></a>
 </main>
 
 <footer class="foot">
   <p class="foot-note">© <span id="year">2026</span> Muna Kandel</p>
 </footer>
 <script src="../js/topojson-client.min.js" defer></script>
-<script src="../js/site.js?v=20" defer></script>
+<script src="../js/site.js?v=21" defer></script>
 </body>
 </html>
