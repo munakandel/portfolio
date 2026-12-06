@@ -31,14 +31,14 @@
 
   /* ---------------- gentle reveal on scroll (content stays visible without JavaScript) ---------------- */
   if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const targets = $$(".block > h2, .block-sub, .about-text, .info li, .skill, .card, .xp li, .papers li, .contact-copy, .contact-form, .project-body > *, .built, .next");
+    const targets = $$(".facts-band, .block > h2, .block-sub, .card, .timeline li, .papers li, .about-text, .cv, .project-body > *, .built, .next");
     const io = new IntersectionObserver((entries) => entries.forEach((e) => {
       if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
     }), { rootMargin: "0px 0px -8% 0px" });
     targets.forEach((el) => {
       if (el.getBoundingClientRect().top < innerHeight) return;        // already on screen: leave as is
-      if (el.matches(".card, .skill, .info li")) el.style.setProperty("--d", ([...el.parentNode.children].indexOf(el) % 4) * 0.07 + "s");
-      if (el.matches(".xp li, .papers li")) el.style.setProperty("--d", ([...el.parentNode.children].indexOf(el) % 4) * 0.06 + "s");
+      if (el.classList.contains("card")) el.style.setProperty("--d", ($$(".card").indexOf(el) % 3) * 0.08 + "s");
+      if (el.matches(".timeline li, .papers li")) el.style.setProperty("--d", ([...el.parentNode.children].indexOf(el) % 4) * 0.06 + "s");
       el.classList.add("reveal"); io.observe(el);
     });
   }
@@ -307,7 +307,7 @@
       note.textContent = `Thank you, ${body.name.split(" ")[0]}. I’ll email my CV to ${body.email} soon.`;
     } catch (_) {
       const mail = `mailto:munakandel07@gmail.com?subject=${encodeURIComponent(body._subject)}&body=${encodeURIComponent(`Hi Muna,\n\nCould you send me your CV?\n\n${body.message}\n\n${body.name}\n${body.organization}`)}`;
-      note.innerHTML = `That didn’t go through. Please <a href="${mail}" style="color:#fff">email me directly</a> instead.`;
+      note.innerHTML = `That didn’t go through. Please <a href="${mail}">email me directly</a> instead.`;
     } finally { btn.disabled = false; }
   });
 })();

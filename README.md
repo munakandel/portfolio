@@ -1,4 +1,6 @@
-# munakandel.com.np
+# Muna Kandel, portfolio
+
+**Visit the live site: [munakandel.com.np](https://munakandel.com.np)**
 
 My portfolio. Plain HTML, CSS and JavaScript, served by GitHub Pages.
 
