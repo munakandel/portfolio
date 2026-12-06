@@ -307,7 +307,7 @@
       note.textContent = `Thank you, ${body.name.split(" ")[0]}. I’ll email my CV to ${body.email} soon.`;
     } catch (_) {
       const mail = `mailto:munakandel07@gmail.com?subject=${encodeURIComponent(body._subject)}&body=${encodeURIComponent(`Hi Muna,\n\nCould you send me your CV?\n\n${body.message}\n\n${body.name}\n${body.organization}`)}`;
-      note.innerHTML = `That didn’t go through. Please <a href="${mail}">email me directly</a> instead.`;
+      note.innerHTML = `That didn’t go through. Please <a href="${mail}" style="color:#fff">email me directly</a> instead.`;
     } finally { btn.disabled = false; }
   });
 })();

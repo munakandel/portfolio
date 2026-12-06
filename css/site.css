@@ -10,16 +10,16 @@
 @font-face { font-family: "Mukta"; font-weight: 700; font-display: swap; unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF;
   src: url(../fonts/mukta-devanagari-700-normal.woff2) format("woff2"); }
 :root {
-  --paper: #F8FAFC;
-  --paper-2: #EEF2F6;
+  --paper: #F1F3F1;
+  --paper-2: #E5EAE8;
   --white: #FFFFFF;
-  --ink: #263449;
-  --muted: #66758A;
-  --line: #E1E7EE;
-  --crimson: #B8405E;
-  --crimson-dark: #963550;
-  --teal: #2B8379;
-  --teal-soft: #B4D8D2;
+  --ink: #1C2A3F;
+  --muted: #55636F;
+  --line: #CAD2D4;
+  --crimson: #B3263E;
+  --crimson-dark: #8E1C30;
+  --teal: #1F6F6A;
+  --teal-soft: #9CC3BE;
   --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --body: "Onest", "Segoe UI", system-ui, sans-serif;
   --deva: "Mukta", "Noto Sans Devanagari", sans-serif;
@@ -382,16 +382,26 @@ nav .nav-cv:hover { background: var(--crimson); color: #fff; }
   .intro-links a:hover { transform: translateY(-2px); }
 }
 
-/* ---------- light palette: CV panel and softer surfaces ---------- */
-.cv { background: linear-gradient(180deg, #F3F1F8, #EEF2F7); color: var(--ink); border: 1px solid var(--line); }
-.cv h2 { color: var(--ink); }
-.cv-copy p { color: var(--muted); }
-.cv-form label { color: var(--ink); }
-.cv-form .opt { color: var(--muted); }
-.cv-form input, .cv-form textarea { border: 1.5px solid var(--line); }
-.cv-form input:focus, .cv-form textarea:focus { border-color: var(--crimson); }
-.form-note { color: var(--ink); }
-.cv .btn-solid:hover { background: var(--crimson-dark); color: #fff; border-color: var(--crimson-dark); }
-.card, .skill, .frame, .fig, .next { border-color: var(--line); }
-.card:hover { box-shadow: 0 16px 36px -24px rgba(38, 52, 73, .3); }
-.top { background: color-mix(in srgb, var(--paper) 90%, transparent); }
+/* ---------- gentle hover details ---------- */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  nav a:not(.nav-cv) { position: relative; }
+  nav a:not(.nav-cv)::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 3px; height: 1.5px; background: var(--crimson); transform: scaleX(0); transform-origin: left; transition: transform .25s; }
+  nav a:not(.nav-cv):hover { background: transparent; }
+  nav a:not(.nav-cv):hover::after { transform: scaleX(1); }
+  .avatar { transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+  .avatar:hover { transform: scale(1.06) rotate(-2deg); }
+  .facts-band div { transition: background .25s; }
+  .facts-band div:hover { background: var(--white); }
+  .facts-band b { display: inline-block; transition: transform .25s; }
+  .facts-band div:hover b { transform: translateY(-2px); }
+  .btn { transition: background .2s, color .2s, border-color .2s, transform .2s, box-shadow .2s; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px -10px rgba(28, 42, 63, .45); }
+  .papers li { transition: background .25s, padding .25s; border-radius: 10px; }
+  .papers li:hover { background: var(--white); padding-left: 12px; padding-right: 12px; }
+  .timeline li::before { transition: background .2s, transform .2s; }
+  .timeline li:hover::before { background: var(--crimson); transform: scale(1.15); }
+  .next { transition: border-color .2s, transform .2s; }
+  .next:hover { transform: translateY(-2px); }
+  .frame, .fig { transition: box-shadow .25s; }
+  .fig:hover { box-shadow: 0 14px 32px -22px rgba(28, 42, 63, .35); }
+}
