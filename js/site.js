@@ -31,14 +31,14 @@
 
   /* ---------------- gentle reveal on scroll (content stays visible without JavaScript) ---------------- */
   if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const targets = $$(".facts-band, .block > h2, .block-sub, .card, .timeline li, .papers li, .about-text, .cv, .project-body > *, .built, .next");
+    const targets = $$(".block > h2, .block-sub, .about-text, .info li, .skill, .card, .xp li, .papers li, .contact-copy, .contact-form, .project-body > *, .built, .next");
     const io = new IntersectionObserver((entries) => entries.forEach((e) => {
       if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
     }), { rootMargin: "0px 0px -8% 0px" });
     targets.forEach((el) => {
       if (el.getBoundingClientRect().top < innerHeight) return;        // already on screen: leave as is
-      if (el.classList.contains("card")) el.style.setProperty("--d", ($$(".card").indexOf(el) % 3) * 0.08 + "s");
-      if (el.matches(".timeline li, .papers li")) el.style.setProperty("--d", ([...el.parentNode.children].indexOf(el) % 4) * 0.06 + "s");
+      if (el.matches(".card, .skill, .info li")) el.style.setProperty("--d", ([...el.parentNode.children].indexOf(el) % 4) * 0.07 + "s");
+      if (el.matches(".xp li, .papers li")) el.style.setProperty("--d", ([...el.parentNode.children].indexOf(el) % 4) * 0.06 + "s");
       el.classList.add("reveal"); io.observe(el);
     });
   }
