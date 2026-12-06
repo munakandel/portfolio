@@ -75,14 +75,17 @@ nav .nav-cv:hover { background: var(--crimson); color: #fff; }
 
 /* ---------- home ---------- */
 .home, .project { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-.intro { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 56px; align-items: center; padding: 64px 0 40px; }
-.hello { font: 500 1.1rem var(--body); color: var(--muted); margin-bottom: 14px; }
-.hello [lang="ne"] { font-weight: 700; color: var(--crimson); font-size: 1.25rem; }
-.intro h1 { font-size: clamp(2.4rem, 5vw, 3.9rem); font-weight: 800; line-height: 1; letter-spacing: -0.03em; max-width: 14ch; }
-.lede { font-size: 1.12rem; max-width: 40em; margin: 22px 0 18px; color: #2C3A4E; }
-.intro-photo { margin: 0; }
-.arch { aspect-ratio: 300 / 370; border-radius: 999px 999px 16px 16px; overflow: hidden; background: var(--paper-2); outline: 2px solid var(--crimson); outline-offset: 8px; }
-.arch img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.intro { padding: 72px 0 44px; max-width: 760px; }
+.intro-name { display: flex; align-items: center; gap: 20px; }
+.avatar { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; object-position: 50% 25%; box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--crimson); flex: none; }
+.intro h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+.role { margin: 8px 0 0; color: var(--muted); font-size: 1rem; }
+.lede { font-size: 1.12rem; max-width: 40em; margin: 28px 0 22px; color: #2C3A4E; }
+.lede [lang="ne"] { font-weight: 700; color: var(--crimson); }
+.intro-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 24px; }
+.intro-links a { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); text-decoration: none; font-weight: 600; font-size: 0.95rem; color: var(--ink); transition: border-color .15s, background .15s, color .15s; }
+.intro-links a:hover { border-color: var(--ink); background: var(--ink); color: #fff; }
+.intro-links svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .pulse { margin: 0; font-size: 0.9rem; color: var(--muted); display: flex; gap: 10px; align-items: center; }
 .pulse::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 4px color-mix(in srgb, var(--teal) 20%, transparent); flex: none; }
 .pulse a { font-weight: 600; }
@@ -101,7 +104,7 @@ nav .nav-cv:hover { background: var(--crimson); color: #fff; }
 .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .card { display: flex; flex-direction: column; text-decoration: none; color: var(--ink); background: var(--white); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; transition: border-color .2s, transform .2s; }
 .card:hover { border-color: var(--ink); color: var(--ink); transform: translateY(-2px); }
-.card-img { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--paper-2); border-bottom: 1px solid var(--line); }
+.card-img { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--paper-2); margin: 12px 12px 0; border-radius: 12px; }
 .card-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
 .card:hover .card-img img { transform: scale(1.02); }
 .card-body { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px 20px; flex: 1; }
@@ -109,13 +112,15 @@ nav .nav-cv:hover { background: var(--crimson); color: #fff; }
 .card-title { font: 700 1.3rem/1.2 var(--display); letter-spacing: -0.015em; }
 .card-text { color: #34425A; font-size: 0.96rem; }
 .card-meta { margin-top: auto; padding-top: 10px; font-size: 0.82rem; color: var(--muted); }
+.card-cta { margin-top: 12px; font-weight: 600; font-size: 0.92rem; color: var(--crimson-dark); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.card:hover .card-cta { color: var(--crimson); }
 .card-featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1.35fr 1fr; }
-.card-featured .card-img { border-bottom: 0; border-right: 1px solid var(--line); aspect-ratio: auto; min-height: 320px; }
-.card-featured .card-body { justify-content: center; padding: 28px 32px; }
-.card-featured .card-title { font-size: 1.75rem; }
+.card-featured .card-img { margin: 12px 0 12px 12px; aspect-ratio: 16 / 10; }
+.card-featured .card-body { justify-content: center; padding: 24px 28px; }
+.card-featured .card-title { font-size: 1.6rem; }
 .card-featured .card-meta { margin-top: 12px; }
 .card-wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1.35fr; }
-.card-wide .card-img { order: 2; border-bottom: 0; border-left: 1px solid var(--line); aspect-ratio: auto; min-height: 300px; }
+.card-wide .card-img { order: 2; margin: 12px 12px 12px 0; aspect-ratio: 16 / 10; }
 .card-wide .card-body { justify-content: center; padding: 28px 32px; }
 .card-wide .card-meta { margin-top: 12px; }
 
@@ -315,16 +320,15 @@ nav .nav-cv:hover { background: var(--crimson); color: #fff; }
 
 /* ---------- responsive ---------- */
 @media (max-width: 860px) {
-  .intro { grid-template-columns: 1fr; gap: 28px; padding-top: 36px; }
-  .intro-photo { width: 180px; order: -1; }
+  .intro { padding-top: 40px; }
   .facts-band { grid-template-columns: 1fr 1fr; }
   .facts-band div:nth-child(3) { border-left: 0; }
   .facts-band div:nth-child(n+3) { border-top: 1px solid var(--line); }
   .cards { grid-template-columns: 1fr; }
   .card-featured, .card-wide { display: flex; }
-  .card-wide .card-img { order: 0; border-left: 0; border-bottom: 1px solid var(--line); aspect-ratio: 16 / 10; min-height: 0; }
+  .card-wide .card-img { order: 0; margin: 12px 12px 0; }
   .card-wide .card-body { padding: 18px 20px 20px; }
-  .card-featured .card-img { border-right: 0; border-bottom: 1px solid var(--line); aspect-ratio: 16 / 10; min-height: 0; }
+  .card-featured .card-img { margin: 12px 12px 0; }
   .card-featured .card-body { padding: 18px 20px 20px; }
   .card-featured .card-title { font-size: 1.35rem; }
   .about, .cv { grid-template-columns: 1fr; }
@@ -336,6 +340,8 @@ nav .nav-cv:hover { background: var(--crimson); color: #fff; }
   .cv { padding: 36px 24px; border-radius: 20px; }
 }
 @media (max-width: 560px) {
+  .avatar { width: 64px; height: 64px; }
+  .intro-name { gap: 14px; }
   body { font-size: 16px; }
   .top { padding: 10px 16px; }
   nav a:not(.nav-cv) { display: none; }
