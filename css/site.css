@@ -137,6 +137,9 @@ nav .nav-cv:hover { background: var(--crimson); color: #fff; }
 .project-body { padding: 36px 0 8px; display: grid; gap: 22px; }
 .project-body > .ex-stage, .project-body > .ex-wide { min-width: 0; }
 .project-body .sub { font-size: 1.3rem; margin-top: 8px; }
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.shots img { width: 100%; height: auto; display: block; }
+@media (max-width: 700px) { .shots { grid-template-columns: 1fr; } }
 .shot { margin: 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
 .demo-login { font-size: 0.92rem; background: var(--paper-2); padding: 10px 14px; border-radius: 10px; margin: 0; overflow-wrap: anywhere; }
 .built { padding: 36px 0; border-top: 1px solid var(--line); margin-top: 28px; max-width: 46em; }

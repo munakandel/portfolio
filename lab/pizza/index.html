@@ -92,7 +92,7 @@ footer{margin-top:28px;color:var(--muted);font-size:13px}
   <header>
     <div>
       <h1>Pizza sales, 2015</h1>
-      <p class="sub">48,620 order lines from one pizzeria. Filter by category, size or month.</p>
+
     </div>
     <p class="by">Analysis by <a href="https://munakandel.com.np" target="_top">Muna Kandel</a> · <a href="https://github.com/munakandel/Pizza-Sales-Analysis" target="_blank" rel="noopener">Source</a></p>
   </header>
@@ -187,8 +187,8 @@ function render(){
     <section class="card wide"><h2>Revenue by month</h2><p class="note">${peakNote(A)}</p><div class="fig" id="line"></div></section>
     <section class="card"><h2>Orders by hour of day</h2><p class="note">${hourNote(hours)}</p>${cols(hours.map(([h,v])=>[h<12?h+"am":h===12?"12pm":(h-12)+"pm",v]),"orders",h=>h==="12pm"?"Noon":h)}</section>
     <section class="card"><h2>Orders by day of week</h2><p class="note">${dayNote(days)}</p>${cols(days,"orders")}</section>
-    <section class="card"><h2>Revenue by category</h2><p class="note">Share of revenue in the current filter.</p>${bars(share(A.byCat,D.cats).map(x=>({label:x.label,v:x.v,val:x.pct.toFixed(1)+"%",tip:`${x.label}: ${money2(x.v)} (${x.pct.toFixed(1)}%)`})))}</section>
-    <section class="card"><h2>Revenue by size</h2><p class="note">Share of revenue in the current filter.</p>${bars(share(A.bySize,D.sizes).map(x=>({label:x.label,v:x.v,val:x.pct.toFixed(1)+"%",tip:`Size ${x.label}: ${money2(x.v)} (${x.pct.toFixed(1)}%)`})))}</section>
+    <section class="card"><h2>Revenue by category</h2>${bars(share(A.byCat,D.cats).map(x=>({label:x.label,v:x.v,val:x.pct.toFixed(1)+"%",tip:`${x.label}: ${money2(x.v)} (${x.pct.toFixed(1)}%)`})))}</section>
+    <section class="card"><h2>Revenue by size</h2>${bars(share(A.bySize,D.sizes).map(x=>({label:x.label,v:x.v,val:x.pct.toFixed(1)+"%",tip:`Size ${x.label}: ${money2(x.v)} (${x.pct.toFixed(1)}%)`})))}</section>
     <section class="card wide"><h2>Best and worst sellers</h2>
       <div class="toggle" role="group" aria-label="Rank pizzas by">${[["rev","Revenue"],["qty","Pizzas sold"],["ord","Orders"]].map(([k,l])=>`<button class="chip" type="button" data-metric="${k}" aria-pressed="${k===key}">${l}</button>`).join("")}</div>
       ${pz.length>10?`<div class="split">
