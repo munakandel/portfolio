@@ -1,8 +1,6 @@
 /* Muna Kandel, portfolio
    Palette: Himalayan dusk navy for text, rhododendron (lali gurans) crimson as the one accent,
    a cool stone paper, and a river teal reserved for data. */
-@font-face { font-family: "Bricolage Grotesque"; font-weight: 200 800; font-stretch: 75% 100%; font-display: swap;
-  src: url(../fonts/bricolage-grotesque-latin-standard-normal.woff2) format("woff2"); }
 @font-face { font-family: "Onest"; font-weight: 100 900; font-display: swap;
   src: url(../fonts/onest-latin-wght-normal.woff2) format("woff2"); }
 @font-face { font-family: "Mukta"; font-weight: 500; font-display: swap; unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF;
@@ -20,7 +18,7 @@
   --crimson-dark: #8E1C30;
   --teal: #1F6F6A;
   --teal-soft: #9CC3BE;
-  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --display: "Onest", "Segoe UI", system-ui, sans-serif;
   --body: "Onest", "Segoe UI", system-ui, sans-serif;
   --deva: "Mukta", "Noto Sans Devanagari", sans-serif;
   --wrap: 1180px;
@@ -220,7 +218,7 @@ nav .nav-cv:hover { background: var(--crimson); color: #fff; }
 .axis-note { font-size: 0.78rem; color: var(--muted); margin: 8px 0 0 calc(8.5rem + 12px); }
 
 .tiers { display: flex; height: 56px; border-radius: 8px; overflow: hidden; gap: 2px; }
-.tiers div { min-width: 78px; display: flex; flex-direction: column; justify-content: center; padding: 0 10px; color: #fff; font-size: 0.8rem; line-height: 1.2; min-width: 0; white-space: nowrap; overflow: hidden; }
+.tiers div { min-width: 84px; display: flex; flex-direction: column; justify-content: center; padding: 0 10px; color: #fff; font-size: 0.8rem; line-height: 1.2; white-space: nowrap; overflow: hidden; }
 .tiers b { font: 800 1.15rem var(--display); }
 .t-Critical { background: var(--crimson-dark); } .t-High { background: var(--crimson); }
 .t-Moderate { background: #D9828F; color: var(--ink) !important; } .t-Low { background: #EBC9CE; color: var(--ink) !important; }
@@ -405,3 +403,12 @@ nav .nav-cv:hover { background: var(--crimson); color: #fff; }
   .frame, .fig { transition: box-shadow .25s; }
   .fig:hover { box-shadow: 0 14px 32px -22px rgba(28, 42, 63, .35); }
 }
+
+/* ---------- CV request: sent state ---------- */
+.sent-box { display: grid; justify-items: start; gap: 8px; padding: 8px 0; outline: none; }
+.sent-box svg { width: 44px; height: 44px; padding: 10px; border-radius: 50%; background: rgba(255, 255, 255, .12); fill: none; stroke: #9FE1CB; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.sent-box h3 { font-size: 1.6rem; color: #fff; margin: 6px 0 0; }
+.sent-box p { margin: 0; color: #C9D3DD; }
+.sent-box b { color: #fff; }
+@media (prefers-reduced-motion: no-preference) { .sent-box { animation: rise .6s cubic-bezier(.2, .7, .2, 1) both; } }
+.form-note a { color: #fff; font-weight: 600; }

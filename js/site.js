@@ -290,24 +290,31 @@
     if (bad) { note.textContent = bad.name === "email" ? "Please enter a valid email address so I can reply." : "Please tell me your name."; bad.focus(); return; }
     if (f.get("_honey")) return;
     const btn = $("button[type=submit]", form);
-    btn.disabled = true; note.textContent = "Sending…";
+    btn.disabled = true; btn.textContent = "Sending…"; note.textContent = "";
     const body = {
       name: f.get("name").trim(), email: f.get("email").trim(),
       organization: (f.get("organization") || "").trim(), message: (f.get("message") || "").trim(),
       _subject: `CV request from ${f.get("name").trim()}${f.get("organization") ? " (" + f.get("organization").trim() + ")" : ""}`,
       _template: "table", _captcha: "false",
     };
+    const mail = `mailto:munakandel07@gmail.com?subject=${encodeURIComponent(body._subject)}&body=${encodeURIComponent(`Hi Muna,\n\nCould you send me your CV?\n\n${body.message}\n\n${body.name}\n${body.organization}`)}`;
+    // Never leave the visitor waiting: give the service 15 seconds, then offer email instead.
+    const stop = new AbortController();
+    const timer = setTimeout(() => stop.abort(), 15000);
     try {
       const r = await fetch("https://formsubmit.co/ajax/munakandel07@gmail.com", {
-        method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(body),
+        method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(body), signal: stop.signal,
       });
       const j = await r.json().catch(() => ({}));
       if (!r.ok || String(j.success) === "false") throw new Error(j.message || r.status);
-      form.reset();
-      note.textContent = `Thank you, ${body.name.split(" ")[0]}. I’ll email my CV to ${body.email} soon.`;
+      form.classList.add("sent");
+      form.innerHTML = `<div class="sent-box" role="status" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg>
+        <h3>Submitted</h3><p>Thank you, ${esc(body.name.split(" ")[0])}. Your request reached me, and I’ll email my CV to <b>${esc(body.email)}</b> soon.</p></div>`;
+      form.querySelector(".sent-box").focus();
     } catch (_) {
-      const mail = `mailto:munakandel07@gmail.com?subject=${encodeURIComponent(body._subject)}&body=${encodeURIComponent(`Hi Muna,\n\nCould you send me your CV?\n\n${body.message}\n\n${body.name}\n${body.organization}`)}`;
-      note.innerHTML = `That didn’t go through. Please <a href="${mail}" style="color:#fff">email me directly</a> instead.`;
-    } finally { btn.disabled = false; }
+      btn.disabled = false; btn.textContent = "Send request";
+      note.innerHTML = `Sorry, the request couldn’t be sent right now. Please <a href="${mail}">email me directly</a> and I’ll reply with my CV.`;
+    } finally { clearTimeout(timer); }
   });
 })();
