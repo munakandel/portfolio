@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapping America’s chronic disease burden · Muna Kandel</title>
+<meta name="description" content="A risk class for every U.S. census tract, predicted from CDC PLACES data.">
+<meta property="og:title" content="Mapping America’s chronic disease burden · Muna Kandel">
+<meta property="og:description" content="A risk class for every U.S. census tract, predicted from CDC PLACES data.">
+<meta property="og:image" content="https://munakandel.com.np/assets/muna.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 60V30a24 24 0 0 1 48 0v30z' fill='%23B3263E'/%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/bricolage-grotesque-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="mark" href="../" aria-label="Muna Kandel, home"><span class="mark-arch" aria-hidden="true"></span><span>Muna Kandel</span></a>
+  <nav aria-label="Sections">
+    <a href="../#work">Projects</a>
+    <a href="../#about">About</a>
+    <a href="../#papers">Papers</a>
+    <a class="nav-cv" href="../#cv">Request my CV</a>
+  </nav>
+</header>
+
+<main id="main" class="project" data-repo="Chronic-disease-Risk-Mapping">
+  <p class="crumb"><a href="../#work">Projects</a></p>
+  <header class="project-head">
+    <p class="card-kind">Research · SAS® Curiosity Cup finalist</p>
+    <h1>Mapping America’s chronic disease burden</h1>
+    <p class="lede">With my teammate Siyapze Ngongo Mafeu Pousseu, I combined nine chronic conditions from the CDC’s PLACES data into one risk score for every census tract in the country, then trained five models in SAS® Viya to predict which communities are high risk. It made us finalists in the SAS® Curiosity Cup 2026 and became a paper at an IEEE BigData 2026 workshop.</p>
+    <ul class="numbers"><li><b>0.977</b><span>AUC for the winning gradient boosting model</span></li><li><b>78,815</b><span>census tracts scored</span></li><li><b>1,303</b><span>emerging hotspots: tracts that look low risk today but the model flags as rising</span></li></ul>
+    <p class="links">
+      <a class="btn btn-solid" href="https://munakandel.github.io/Chronic-disease-Risk-Mapping/" target="_blank" rel="noopener">Explore every tract</a>
+      <a class="btn" href="https://github.com/munakandel/Chronic-disease-Risk-Mapping" target="_blank" rel="noopener">View the code</a>
+      <span class="updated" data-updated></span>
+    </p>
+  </header>
+  <section class="project-body" id="chronic">
+    <figure class="fig fig-map">
+      <figcaption>
+        <span id="map-title">Share of each county’s tracts the model predicts as high risk</span>
+        <span class="seg" role="group" aria-label="Choose map layer">
+          <button type="button" aria-pressed="true" data-layer="high">High risk</button>
+          <button type="button" aria-pressed="false" data-layer="hot">Emerging hotspots</button>
+        </span>
+      </figcaption>
+      <div class="map-wrap">
+        <svg id="usmap" viewBox="0 0 975 610" role="img" aria-label="Map of United States counties shaded by predicted chronic disease risk"></svg>
+        <div class="tip" id="tip" hidden></div>
+      </div>
+      <div class="ramp" id="ramp"></div>
+    </figure>
+    <div class="table-wrap">
+      <table class="models-table">
+        <caption>All five models on the validation set. Gradient boosting won on every measure.</caption>
+        <thead><tr><th scope="col">Model</th><th scope="col">AUC</th><th scope="col">Macro F1</th><th scope="col">KS</th></tr></thead>
+        <tbody>
+          <tr class="win"><th scope="row">Gradient boosting</th><td>0.977</td><td>0.923</td><td>0.835</td></tr>
+          <tr><th scope="row">Random forest</th><td>0.962</td><td>0.900</td><td>0.784</td></tr>
+          <tr><th scope="row">Logistic regression</th><td>0.961</td><td>0.902</td><td>0.790</td></tr>
+          <tr><th scope="row">Neural network</th><td>0.956</td><td>0.895</td><td>0.777</td></tr>
+          <tr><th scope="row">Decision tree</th><td>0.901</td><td>0.861</td><td>0.694</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="built">
+    <h2>How I built it</h2>
+    <ul><li>Scored nine conditions per tract by national percentile into a Chronic Disease Index from 0 to 18, binned into low, medium and high.</li><li>Treated missing social data as a signal, imputed within clusters, and trained five classifiers in SAS® Viya Model Studio.</li><li>Joined predictions to census tract shapes and mapped them, including a layer of emerging hotspots.</li></ul>
+    <p class="stack"><b>Tools:</b> Python, SAS® Viya, GIS</p>
+  </section>
+  <a class="next" href="pizza-sales.html"><span>Next project</span><b>Pizza sales dashboard</b></a>
+</main>
+
+<footer class="foot">
+  <div class="foot-row">
+    <p class="foot-name">Muna Kandel</p>
+    <div class="social">
+      <a href="https://github.com/munakandel" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5"/></svg></a>
+      <a href="https://www.linkedin.com/in/muna-kandel" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 11v5"/><path d="M8 8v.01"/><path d="M12 16v-5"/><path d="M16 16v-3a2 2 0 1 0 -4 0"/><path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10"/></svg></a>
+      <a href="mailto:munakandel07@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10"/><path d="M3 7l9 6l9 -6"/></svg></a>
+    </div>
+  </div>
+  <p class="foot-note">This site keeps itself current: project results are rebuilt from my GitHub repositories every week. <span id="site-updated"></span> © <span id="year">2026</span></p>
+</footer>
+<script src="../js/topojson-client.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

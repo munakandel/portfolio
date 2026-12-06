@@ -6,270 +6,133 @@
 <title>Muna Kandel · Machine learning you can use</title>
 <meta name="description" content="Muna Kandel builds machine learning, NLP and GIS tools: live Nepali Sign Language recognition, a hospital finder for Nepal, hurricane-tweet triage and a chronic disease risk map of the United States.">
 <meta property="og:title" content="Muna Kandel · Machine learning you can use">
-<meta property="og:description" content="Live apps and research results from a CS master's student at Lamar University.">
+<meta property="og:description" content="Muna Kandel builds machine learning, NLP and GIS tools: live Nepali Sign Language recognition, a hospital finder for Nepal, hurricane-tweet triage and a chronic disease risk map of the United States.">
 <meta property="og:image" content="https://munakandel.com.np/assets/muna.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 60V30a24 24 0 0 1 48 0v30z' fill='%23B3263E'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/bricolage-grotesque-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 </head>
-<body>
+<body data-root="">
 <a class="skip" href="#main">Skip to content</a>
-
 <header class="top">
-  <a class="mark" href="#top" aria-label="Muna Kandel, back to top">
-    <span class="mark-arch" aria-hidden="true"></span>
-    <span>Muna Kandel</span>
-  </a>
+  <a class="mark" href="" aria-label="Muna Kandel, home"><span class="mark-arch" aria-hidden="true"></span><span>Muna Kandel</span></a>
   <nav aria-label="Sections">
-    <a href="#apps">Apps</a>
-    <a href="#research">Research</a>
-    <a href="#papers">Papers</a>
+    <a href="#work">Projects</a>
     <a href="#about">About</a>
+    <a href="#papers">Papers</a>
     <a class="nav-cv" href="#cv">Request my CV</a>
   </nav>
 </header>
 
-<main id="main">
-
-<!-- ============ HERO ============ -->
-<section class="hero" id="top">
-  <div class="hero-text">
+<main id="main" class="home">
+<section class="intro" id="top">
+  <div class="intro-text">
     <p class="hello"><span lang="ne">नमस्ते</span>, I’m Muna.</p>
     <h1>I build machine learning that people can actually use.</h1>
-    <p class="lede">I’m a Computer Science master’s student and research assistant at Lamar University. My work turns messy, real-world signals (tweets during a hurricane, a hand held up to a webcam, health records for 78,815 neighborhoods) into tools that help someone act.</p>
-    <dl class="facts">
-      <div><dt>4.0</dt><dd>GPA, M.S. Computer Science (thesis), graduating May 2027</dd></div>
-      <div><dt>3</dt><dd>peer-reviewed papers: ACM ICAISE, an IEEE BigData workshop, and <i>Sustainability</i></dd></div>
-      <div><dt>Finalist</dt><dd>SAS® Curiosity Cup 2026, a global student data science competition</dd></div>
-    </dl>
-    <div class="hero-actions">
-      <a class="btn btn-solid" href="#apps">Try my apps</a>
-      <a class="btn" href="#cv">Request my CV</a>
-    </div>
+    <p class="lede">Computer Science master’s student and research assistant at Lamar University. I turn messy, real-world data (tweets during a hurricane, a hand held up to a webcam, health records for 78,815 neighborhoods) into tools that help someone act.</p>
+    <p class="pulse"><span id="pulse">Checking my GitHub for recent work…</span></p>
   </div>
-  <figure class="hero-photo">
-    <div class="arch"><img src="assets/muna.jpg" alt="Muna Kandel" width="720" height="759"></div>
-    <svg class="arch-line" viewBox="0 0 300 380" aria-hidden="true"><path d="M6 376V150a144 144 0 0 1 288 0v226"/></svg>
-  </figure>
-  <p class="pulse" aria-live="polite"><span id="pulse">Checking my GitHub for recent work…</span></p>
+  <figure class="intro-photo"><div class="arch"><img src="assets/muna.jpg" alt="Muna Kandel" width="720" height="759"></div></figure>
 </section>
 
-<!-- ============ APPS ============ -->
-<section class="block" id="apps">
-  <header class="block-head">
-    <h2>Use them right here</h2>
-    <p>Three of my apps run right on this page, nothing to install. My research projects below have live demos too.</p>
-  </header>
-
-  <!-- NSL -->
-  <article class="exhibit" id="nsl" data-repo="nepali-sign-language">
-    <div class="ex-copy">
-      <h3>Nepali Sign Language, read from your webcam</h3>
-      <p>Hold up a letter of the Nepali Sign Language alphabet and the model names it. It finds 21 points on your hand with MediaPipe, then a small neural network I trained on 14 signers decides which of the 49 letters you’re making. Everything runs inside your browser, so the video never leaves your computer.</p>
-      <ul class="numbers">
-        <li><b data-nsl="acc">92%</b> accurate on signers it never saw in training</li>
-        <li><b>49</b> letters: 36 consonants and 13 vowels</li>
-        <li><b data-nsl="frames">11,885</b> video frames from the NSL23 dataset</li>
-      </ul>
-      <p class="links">
-        <a href="https://munakandel.github.io/nepali-sign-language/" target="_blank" rel="noopener">Open full screen</a>
-        <a href="https://github.com/munakandel/nepali-sign-language" target="_blank" rel="noopener">Code</a>
-        <span class="updated" data-updated></span>
-      </p>
-    </div>
-    <div class="ex-stage">
-      <div class="frame">
-        <div class="frame-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">munakandel.github.io/nepali-sign-language</span></div>
-        <div class="frame-body frame-tall" id="nsl-stage">
-          <div class="poster">
-            <svg class="hand" viewBox="0 0 200 240" aria-hidden="true">
-              <g class="bones">
-                <path d="M100 212 L70 180 L52 148 L40 118 L32 92"/>
-                <path d="M100 212 L82 150 L78 104 L76 74 L75 50"/>
-                <path d="M100 212 L102 146 L104 96 L105 62 L106 34"/>
-                <path d="M100 212 L120 150 L128 104 L132 76 L135 54"/>
-                <path d="M100 212 L134 160 L148 128 L156 106 L162 86"/>
-                <path d="M82 150 L102 146 L120 150 L134 160"/>
-              </g>
-              <g class="joints">
-                <circle cx="100" cy="212" r="5"/><circle cx="70" cy="180" r="4"/><circle cx="52" cy="148" r="4"/><circle cx="40" cy="118" r="4"/><circle cx="32" cy="92" r="4"/>
-                <circle cx="82" cy="150" r="4"/><circle cx="78" cy="104" r="4"/><circle cx="76" cy="74" r="4"/><circle cx="75" cy="50" r="4"/>
-                <circle cx="102" cy="146" r="4"/><circle cx="104" cy="96" r="4"/><circle cx="105" cy="62" r="4"/><circle cx="106" cy="34" r="4"/>
-                <circle cx="120" cy="150" r="4"/><circle cx="128" cy="104" r="4"/><circle cx="132" cy="76" r="4"/><circle cx="135" cy="54" r="4"/>
-                <circle cx="134" cy="160" r="4"/><circle cx="148" cy="128" r="4"/><circle cx="156" cy="106" r="4"/><circle cx="162" cy="86" r="4"/>
-              </g>
-            </svg>
-            <button class="btn btn-solid" id="nsl-start" type="button">Start the live demo</button>
-            <p class="small">Your browser will ask to use the camera. Nothing is recorded or uploaded.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="ex-wide">
-      <h4>How well it knows each letter</h4>
-      <p class="small">Accuracy on signers held out of training, one tile per letter. Darker means more reliable. Hover or tap a tile.</p>
-      <div class="letters" id="letters" role="list"></div>
-    </div>
-  </article>
-
-  <!-- Hospital -->
-  <article class="exhibit exhibit-flip" id="hospital" data-repo="hospital-recommendation-app-django">
-    <div class="ex-copy">
-      <h3>Hospital Finder for Nepal</h3>
-      <p>Describe your symptoms (“chest pain”, “toothache”, “my child has a fever”) or pick a specialty, and it lists the nearest suitable hospitals with distance, directions and a map. I extended and deployed a team Django app: added symptom matching, real hospital data from OpenStreetMap, and a GitHub Action that refreshes that data every week.</p>
-      <ul class="numbers">
-        <li><b data-hosp="count">1,663</b> hospitals across Nepal, each dot on the map</li>
-        <li><b>14</b> specialties matched from everyday symptom words</li>
-      </ul>
-      <p class="demo-login">Want to save favourites? Sign in with <code>demo</code> / <code>TryTheDemo2026</code>.</p>
-      <p class="links">
-        <a class="btn btn-solid" id="hosp-open" href="https://hospital-recommendation-app-4lee.onrender.com" target="_blank" rel="noopener">Open the Hospital Finder</a>
-        <a href="https://github.com/munakandel/hospital-recommendation-app-django" target="_blank" rel="noopener">Code</a>
-        <span class="updated" data-updated></span>
-      </p>
-      <p class="small" id="hosp-status">The app runs on free hosting that sleeps when idle. I’m waking it up for you now, so it should open quickly.</p>
-    </div>
-    <div class="ex-stage">
-      <div class="frame">
-        <div class="frame-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">hospital-recommendation-app-4lee.onrender.com</span></div>
-        <div class="frame-body nepal-wrap">
-          <svg id="nepal" role="img" aria-label="Map of Nepal with a dot for every hospital in the app"></svg>
-          <p class="legend"><span class="key k-gov"></span>Government <span class="key k-pvt"></span>Private or community</p>
-        </div>
-      </div>
-    </div>
-  </article>
-
-  <!-- Pizza -->
-  <article class="exhibit" id="pizza" data-repo="Pizza-Sales-Analysis">
-    <div class="ex-copy">
-      <h3>Pizza sales dashboard</h3>
-      <p>A year of orders from a pizza shop, nearly 50,000 pizzas, turned into a dashboard that answers the owner’s questions: when are we busiest, which pizzas earn the most, which ones should go. I first built it in Power BI, then rebuilt it for the web so you can filter it here.</p>
-      <p class="links">
-        <a href="lab/pizza/" target="_blank" rel="noopener">Open full screen</a>
-        <a href="https://github.com/munakandel/Pizza-Sales-Analysis" target="_blank" rel="noopener">Code and Power BI file</a>
-      </p>
-    </div>
-    <div class="ex-stage">
-      <div class="frame">
-        <div class="frame-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">munakandel.com.np/lab/pizza</span></div>
-        <div class="frame-body frame-tall"><iframe data-src="lab/pizza/" title="Pizza sales dashboard" loading="lazy"></iframe></div>
-      </div>
-    </div>
-  </article>
+<section class="facts-band" aria-label="Highlights">
+  <div><b>4.0</b><span>GPA, M.S. Computer Science</span></div>
+  <div><b>3</b><span>peer-reviewed papers</span></div>
+  <div><b>6</b><span>projects you can use online</span></div>
+  <div><b>Finalist</b><span>SAS® Curiosity Cup 2026</span></div>
 </section>
 
-<!-- ============ RESEARCH ============ -->
-<section class="block" id="research">
-  <header class="block-head">
-    <h2>Research, shown with its results</h2>
-    <p>Each one has a live demo, and here are the actual results, drawn from the data in each project’s repository.</p>
-  </header>
-
-  <!-- Emergency -->
-  <article class="study" id="emergency" data-repo="Emergency-Detection-and-Prioritization-from-Hurricane-Tweets">
-    <div class="study-copy">
-      <h3>Finding the cries for help in a hurricane’s worth of tweets</h3>
-      <p>During Hurricane Sandy, thousands of people posted requests for help in the same feed as news, jokes and offers of support. I built a pipeline that separates emergencies from everything else, ranks them by urgency, and pairs each one with an offer of help that matches it. The paper is accepted at ACM ICAISE 2026.</p>
-      <ul class="numbers">
-        <li><b>13,858</b> Hurricane Sandy tweets</li>
-        <li><b data-em="f1">0.80</b> macro F1 for spotting emergencies, 0.11 above the best classic model</li>
-        <li><b data-em="speed">113</b> tweets a second on an ordinary CPU</li>
-      </ul>
-      <p class="links"><a class="btn btn-solid" href="https://munakandel.github.io/Emergency-Detection-and-Prioritization-from-Hurricane-Tweets/" target="_blank" rel="noopener">Try it: paste a tweet</a><a href="https://github.com/munakandel/Emergency-Detection-and-Prioritization-from-Hurricane-Tweets" target="_blank" rel="noopener">Code and results</a><span class="updated" data-updated></span></p>
-    </div>
-    <div class="study-figs">
-      <figure class="fig">
-        <figcaption>
-          <span>Which model reads tweets best? Macro F1 on the held-out test set.</span>
-          <span class="seg" role="group" aria-label="Choose task">
-            <button type="button" aria-pressed="true" data-task="Task 1">Emergency or not</button>
-            <button type="button" aria-pressed="false" data-task="Task 2">Kind of information</button>
-          </span>
-        </figcaption>
-        <div id="models"></div>
-        <p class="legend"><span class="key k-tf"></span>Fine-tuned transformer <span class="key k-base"></span>Classic model (TF-IDF features)</p>
-      </figure>
-      <figure class="fig">
-        <figcaption>How the 856 emergencies were ranked by urgency</figcaption>
-        <div id="tiers"></div>
-      </figure>
-    </div>
-    <div class="matches">
-      <h4>The matcher at work</h4>
-      <p class="small">The most urgent requests in the data, each paired automatically with the most relevant offer of help. Tweets are shown as the model saw them: lowercased, with usernames and links removed.</p>
-      <div id="match-list"></div>
-    </div>
-  </article>
-
-  <!-- Chronic -->
-  <article class="study" id="chronic" data-repo="Chronic-disease-Risk-Mapping">
-    <div class="study-copy">
-      <h3>Mapping America’s chronic disease burden</h3>
-      <p>With my teammate Siyapze Ngongo Mafeu Pousseu, I combined nine chronic conditions from the CDC’s PLACES data into one risk score for every census tract in the country, then trained five models in SAS® Viya to predict which communities are high risk. It made us finalists in the SAS® Curiosity Cup 2026 and became a paper at an IEEE BigData 2026 workshop.</p>
-      <ul class="numbers">
-        <li><b>0.977</b> AUC for the winning gradient boosting model</li>
-        <li><b>78,815</b> census tracts scored</li>
-        <li><b>1,303</b> emerging hotspots: tracts that look low risk today but the model flags as rising</li>
-      </ul>
-      <p class="links"><a class="btn btn-solid" href="https://munakandel.github.io/Chronic-disease-Risk-Mapping/" target="_blank" rel="noopener">Explore every tract</a><a href="https://github.com/munakandel/Chronic-disease-Risk-Mapping" target="_blank" rel="noopener">Code and data</a><span class="updated" data-updated></span></p>
-    </div>
-    <figure class="fig fig-map">
-      <figcaption>
-        <span id="map-title">Share of each county’s tracts the model predicts as high risk</span>
-        <span class="seg" role="group" aria-label="Choose map layer">
-          <button type="button" aria-pressed="true" data-layer="high">High risk</button>
-          <button type="button" aria-pressed="false" data-layer="hot">Emerging hotspots</button>
-        </span>
-      </figcaption>
-      <div class="map-wrap">
-        <svg id="usmap" viewBox="0 0 975 610" role="img" aria-label="Map of United States counties shaded by predicted chronic disease risk"></svg>
-        <div class="tip" id="tip" hidden></div>
-      </div>
-      <div class="ramp" id="ramp"></div>
-    </figure>
-    <div class="table-wrap">
-      <table class="models-table">
-        <caption>All five models on the validation set. Gradient boosting won on every measure.</caption>
-        <thead><tr><th scope="col">Model</th><th scope="col">AUC</th><th scope="col">Macro F1</th><th scope="col">KS</th></tr></thead>
-        <tbody>
-          <tr class="win"><th scope="row">Gradient boosting</th><td>0.977</td><td>0.923</td><td>0.835</td></tr>
-          <tr><th scope="row">Random forest</th><td>0.962</td><td>0.900</td><td>0.784</td></tr>
-          <tr><th scope="row">Logistic regression</th><td>0.961</td><td>0.902</td><td>0.790</td></tr>
-          <tr><th scope="row">Neural network</th><td>0.956</td><td>0.895</td><td>0.777</td></tr>
-          <tr><th scope="row">Decision tree</th><td>0.901</td><td>0.861</td><td>0.694</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </article>
-
-  <!-- CourseMate -->
-  <article class="study study-small" id="coursemate" data-repo="coursemate">
-    <div class="study-copy">
-      <h3>CourseMate, a teaching assistant that only answers from your slides</h3>
-      <p>A team project for my master’s degree. Students upload course PDFs and slides, ask questions, and get answers as flashcards that cite the page they came from. If the answer isn’t in the material, CourseMate says so instead of guessing. The online version runs entirely in your browser, language model included, so your files never leave your computer.</p>
-      <p class="links"><a class="btn btn-solid" href="https://munakandel.github.io/coursemate/" target="_blank" rel="noopener">Try CourseMate</a><a href="https://github.com/munakandel/coursemate" target="_blank" rel="noopener">Code</a><span class="updated" data-updated></span></p>
-      <p class="small">Needs Chrome or Edge on a computer. The model downloads once (about 1.7 GB).</p>
-    </div>
-    <ol class="flow">
-      <li><b>Upload</b><span>PDF and PPTX files are read and cleaned</span></li>
-      <li><b>Split and embed</b><span>Text becomes chunks stored in ChromaDB</span></li>
-      <li><b>Retrieve</b><span>The closest chunks are found for each question</span></li>
-      <li><b>Check</b><span>If nothing is close enough, it declines to answer</span></li>
-      <li><b>Answer</b><span>A local Llama model writes flashcards, with sources</span></li>
-    </ol>
-  </article>
-
+<section class="block" id="work">
+  <h2>Projects</h2>
+  <p class="block-sub">Every project here runs online. Open one to see how it works and the results.</p>
+  <div class="cards">
+    <a class="card card-featured" href="projects/sign-language.html" data-repo="nepali-sign-language">
+      <span class="card-img"><img src="assets/cards/nsl.jpg" alt="" loading="lazy" width="1200" height="750"></span>
+      <span class="card-body">
+        <span class="card-kind">Live app</span>
+        <span class="card-title">Nepali Sign Language, read from your webcam</span>
+        <span class="card-text">Real-time recognition of all 49 letters, running entirely in the browser.</span>
+        <span class="card-meta">Python, MediaPipe, scikit-learn, JavaScript</span>
+      </span>
+    </a>
+    <a class="card" href="projects/hospital-finder.html" data-repo="hospital-recommendation-app-django">
+      <span class="card-img"><img src="assets/cards/hospital.jpg" alt="" loading="lazy" width="1200" height="750"></span>
+      <span class="card-body">
+        <span class="card-kind">Live app</span>
+        <span class="card-title">Hospital Finder for Nepal</span>
+        <span class="card-text">Describe your symptoms and find the nearest suitable hospital on a map.</span>
+        <span class="card-meta">Django, PostgreSQL, Leaflet, GitHub Actions</span>
+      </span>
+    </a>
+    <a class="card" href="projects/coursemate.html" data-repo="coursemate">
+      <span class="card-img"><img src="assets/cards/coursemate.jpg" alt="" loading="lazy" width="1200" height="750"></span>
+      <span class="card-body">
+        <span class="card-kind">Live app · Team project</span>
+        <span class="card-title">CourseMate, a teaching assistant that only answers from your slides</span>
+        <span class="card-text">Upload lecture slides, ask questions, and study the answers as flashcards.</span>
+        <span class="card-meta">RAG, bge-small, Qwen 2.5, WebLLM, React</span>
+      </span>
+    </a>
+    <a class="card" href="projects/hurricane-tweets.html" data-repo="Emergency-Detection-and-Prioritization-from-Hurricane-Tweets">
+      <span class="card-img"><img src="assets/cards/hurricane.jpg" alt="" loading="lazy" width="1200" height="750"></span>
+      <span class="card-body">
+        <span class="card-kind">Research · ACM ICAISE 2026</span>
+        <span class="card-title">Finding the cries for help in a hurricane’s worth of tweets</span>
+        <span class="card-text">Transformers that spot emergencies, rank their urgency and match them with offers of help.</span>
+        <span class="card-meta">PyTorch, Hugging Face Transformers, CleanLab</span>
+      </span>
+    </a>
+    <a class="card" href="projects/chronic-disease.html" data-repo="Chronic-disease-Risk-Mapping">
+      <span class="card-img"><img src="assets/cards/chronic.jpg" alt="" loading="lazy" width="1200" height="750"></span>
+      <span class="card-body">
+        <span class="card-kind">Research · SAS® Curiosity Cup finalist</span>
+        <span class="card-title">Mapping America’s chronic disease burden</span>
+        <span class="card-text">A risk class for every U.S. census tract, predicted from CDC PLACES data.</span>
+        <span class="card-meta">Python, SAS® Viya, GIS</span>
+      </span>
+    </a>
+    <a class="card card-wide" href="projects/pizza-sales.html" data-repo="Pizza-Sales-Analysis">
+      <span class="card-img"><img src="assets/cards/pizza.jpg" alt="" loading="lazy" width="1200" height="750"></span>
+      <span class="card-body">
+        <span class="card-kind">Dashboard</span>
+        <span class="card-title">Pizza sales dashboard</span>
+        <span class="card-text">A year of orders from a pizzeria, turned into answers the owner can act on.</span>
+        <span class="card-meta">Power BI, Excel, JavaScript</span>
+      </span>
+    </a>
+  </div>
   <div class="more" id="more" hidden>
     <h3>More on my GitHub</h3>
     <ul id="more-list"></ul>
   </div>
 </section>
 
-<!-- ============ PAPERS ============ -->
-<section class="block block-narrow" id="papers">
-  <header class="block-head"><h2>Papers</h2></header>
+<section class="block" id="about">
+  <h2>About me</h2>
+  <div class="about">
+    <div class="about-text">
+      <p>I grew up in Nepal and studied computer engineering at Tribhuvan University before coming to the United States for my master’s. I like problems where the data is messy and the stakes are real: disaster response, public health, and making technology work in languages and places it usually skips.</p>
+      <p>Outside research I teach. I’m a teaching assistant for Distributed Systems, Operating Systems and Software Engineering, and I spent last summer teaching middle schoolers robotics and cybersecurity.</p>
+      <h3>Tools I use</h3>
+      <p class="skills"><b>Machine learning and NLP:</b> PyTorch, Hugging Face Transformers, scikit-learn, SetFit, XGBoost, SHAP, MediaPipe, OpenCV, local LLMs with Ollama, RAG with ChromaDB.</p>
+      <p class="skills"><b>Data:</b> Python, SQL, Pandas, PostgreSQL, BigQuery, SAS® Viya, Power BI, geospatial analysis.</p>
+      <p class="skills"><b>Building and shipping:</b> Django, FastAPI, JavaScript, Git, GitHub Actions, Render, GitHub Pages.</p>
+    </div>
+    <ol class="timeline">
+      <li><span class="when">Sep 2026 to now</span><b>Graduate Teaching Assistant</b><span>Lamar University</span></li>
+      <li><span class="when">Summer 2026</span><b>Camp Instructor, STEM and Cybersecurity</b><span>Lamar University</span></li>
+      <li><span class="when">Nov 2025 to now</span><b>Research Assistant, Computer Science</b><span>Lamar University</span></li>
+      <li><span class="when">Nov 2025</span><b>First place, Capture the Flag</b><span>Cybersecurity competition at Lamar University</span></li>
+      <li><span class="when">Nov 2024 to May 2025</span><b>Teaching Assistant, C++ and UML</b><span>Kathford International College, Nepal</span></li>
+      <li><span class="when">Graduating May 2027</span><b>M.S. Computer Science (thesis), GPA 4.0</b><span>Lamar University, Beaumont, Texas</span></li>
+      <li><span class="when">2024</span><b>B.E. Computer Engineering</b><span>Tribhuvan University, Nepal</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="block" id="papers">
+  <h2>Papers</h2>
   <ol class="papers">
     <li>
       <p class="p-title">An NLP and LLM-Based Framework for Emergency Detection and Prioritization in Natural Disaster Response</p>
@@ -286,40 +149,10 @@
   </ol>
 </section>
 
-<!-- ============ ABOUT ============ -->
-<section class="block" id="about">
-  <header class="block-head"><h2>About me</h2></header>
-  <div class="about">
-    <div class="about-text">
-      <p>I grew up in Nepal and studied computer engineering at Tribhuvan University before coming to the United States for my master’s. I like problems where the data is messy and the stakes are real: disaster response, public health, and making technology work in languages and places it usually skips.</p>
-      <p>Outside research I teach. I’m a teaching assistant for Distributed Systems, Operating Systems and Software Engineering, and I spent last summer teaching middle schoolers robotics and cybersecurity.</p>
-      <h3>Tools I use</h3>
-      <p class="skills"><b>Machine learning and NLP:</b> PyTorch, Hugging Face Transformers, scikit-learn, SetFit, XGBoost, SHAP, MediaPipe, OpenCV, local LLMs with Ollama, RAG with ChromaDB.</p>
-      <p class="skills"><b>Data:</b> Python, SQL, Pandas, PostgreSQL, BigQuery, SAS® Viya, Power BI, geospatial analysis.</p>
-      <p class="skills"><b>Building and shipping:</b> Django, FastAPI, JavaScript, Git, GitHub Actions, Render, GitHub Pages.</p>
-    </div>
-    <ol class="timeline">
-      <li><span class="when">Sep 2026 to now</span><b>Graduate Teaching Assistant</b><span>Lamar University</span></li>
-      <li><span class="when">Summer 2026</span><b>Camp Instructor, STEM and Cybersecurity</b><span>Lamar University</span></li>
-      <li><span class="when">Nov 2025 to now</span><b>Research Assistant, Computer Science</b><span>Lamar University</span></li>
-      <li><span class="when">Nov 2025</span><b>First place, Capture the Flag</b><span>Cybersecurity competition</span></li>
-      <li><span class="when">Nov 2024 to May 2025</span><b>Teaching Assistant, C++ and UML</b><span>Kathford International College, Nepal</span></li>
-      <li><span class="when">Graduating May 2027</span><b>M.S. Computer Science (thesis), GPA 4.0</b><span>Lamar University, Beaumont, Texas</span></li>
-      <li><span class="when">2024</span><b>B.E. Computer Engineering</b><span>Tribhuvan University, Nepal</span></li>
-    </ol>
-  </div>
-</section>
-
-<!-- ============ CV ============ -->
 <section class="block cv" id="cv">
   <div class="cv-copy">
     <h2>Want my CV?</h2>
     <p>I share it on request so I know where it’s going. Tell me who you are and I’ll email it to you, usually within a day.</p>
-    <p class="contact-links">
-      <a href="mailto:munakandel07@gmail.com">munakandel07@gmail.com</a>
-      <a href="https://www.linkedin.com/in/muna-kandel" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/munakandel" target="_blank" rel="noopener">GitHub</a>
-    </p>
   </div>
   <form class="cv-form" id="cv-form" novalidate>
     <label>Your name<input name="name" autocomplete="name" required></label>
@@ -331,14 +164,19 @@
     <p class="form-note" id="cv-note" role="status"></p>
   </form>
 </section>
-
 </main>
 
 <footer class="foot">
-  <p>This site keeps itself current. The results above are rebuilt from my GitHub repositories every week, and project dates come straight from GitHub. <span id="site-updated"></span></p>
-  <p>© <span id="year">2026</span> Muna Kandel</p>
+  <div class="foot-row">
+    <p class="foot-name">Muna Kandel</p>
+    <div class="social">
+      <a href="https://github.com/munakandel" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5"/></svg></a>
+      <a href="https://www.linkedin.com/in/muna-kandel" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 11v5"/><path d="M8 8v.01"/><path d="M12 16v-5"/><path d="M16 16v-3a2 2 0 1 0 -4 0"/><path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10"/></svg></a>
+      <a href="mailto:munakandel07@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10"/><path d="M3 7l9 6l9 -6"/></svg></a>
+    </div>
+  </div>
+  <p class="foot-note">This site keeps itself current: project results are rebuilt from my GitHub repositories every week. <span id="site-updated"></span> © <span id="year">2026</span></p>
 </footer>
-
 <script src="js/topojson-client.min.js" defer></script>
 <script src="js/site.js" defer></script>
 </body>

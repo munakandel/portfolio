@@ -13,7 +13,9 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const getJSON = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error(u + " " + r.status); return r.json(); });
 
-  $("#year").textContent = new Date().getFullYear();
+  const ROOT = document.body.dataset.root || ""
+  const on = (sel, ev, fn) => { const el = $(sel); if (el) el.addEventListener(ev, fn); return el }
+  if ($("#year")) $("#year").textContent = new Date().getFullYear();
 
   // header border once the page scrolls
   const top = $(".top");
@@ -60,31 +62,31 @@
 
     // most recent work line in the hero
     const recent = repos.filter((r) => r.name !== "portfolio").sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at))[0];
-    if (recent) {
+    if (recent && $("#pulse")) {
       $("#pulse").innerHTML = `Latest on my GitHub: <a href="${esc(recent.html_url)}" target="_blank" rel="noopener">${esc(nice(recent.name))}</a>, updated ${ago(recent.pushed_at)}.`;
     }
     const site = byName["portfolio"];
-    if (site) $("#site-updated").textContent = "Site last updated " + ago(site.pushed_at) + ".";
+    if (site && $("#site-updated")) $("#site-updated").textContent = "Site last updated " + ago(site.pushed_at) + ".";
 
     // any other repository with a description shows up here on its own
     const featured = new Set($$("[data-repo]").map((e) => e.dataset.repo.toLowerCase()).concat(["portfolio"]));
     const extra = repos.filter((r) => !r.fork && r.description && !featured.has(r.name.toLowerCase()) && !HIDE.includes(r.name.toLowerCase()) && !r.archived);
-    if (extra.length) {
+    if (extra.length && $("#more-list")) {
       $("#more-list").innerHTML = extra.slice(0, 9).map((r) =>
         `<li><a href="${esc(r.homepage || r.html_url)}" target="_blank" rel="noopener">${esc(nice(r.name))}</a><p>${esc(r.description)}${r.language ? " (" + esc(r.language) + ")" : ""}</p></li>`).join("");
       $("#more").hidden = false;
     }
   }
-  github().catch(() => { $("#pulse").innerHTML = `See everything I’m building on <a href="https://github.com/${USER}" target="_blank" rel="noopener">GitHub</a>.`; });
+  github().catch(() => { if ($("#pulse")) $("#pulse").innerHTML = `See everything I’m building on <a href="https://github.com/${USER}" target="_blank" rel="noopener">GitHub</a>.`; });
 
   /* ---------------- Nepali Sign Language ---------------- */
-  $("#nsl-start").addEventListener("click", () => {
+  on("#nsl-start", "click", () => {
     const stage = $("#nsl-stage");
     stage.innerHTML = `<iframe src="https://munakandel.github.io/nepali-sign-language/?embed=1" title="Nepali Sign Language live demo" allow="camera; fullscreen" allowfullscreen></iframe>`;
   });
 
   whenNear($("#nsl"), async () => {
-    const d = await getJSON("data/nsl.json");
+    const d = await getJSON(ROOT + "data/nsl.json");
     if (d.loso_mean_video_acc) $('[data-nsl="acc"]').textContent = Math.round(d.loso_mean_video_acc * 100) + "%";
     if (d.frames) $('[data-nsl="frames"]').textContent = fmt(d.frames);
     const box = $("#letters");
@@ -121,7 +123,7 @@
       })
       .catch(() => { status.textContent = "The app may take up to a minute to wake up the first time."; });
 
-    const [outline, h] = await Promise.all([getJSON("data/nepal-outline.json"), getJSON("data/hospitals.json")]);
+    const [outline, h] = await Promise.all([getJSON(ROOT + "data/nepal-outline.json"), getJSON(ROOT + "data/hospitals.json")]);
     $('[data-hosp="count"]').textContent = fmt(h.count);
     const svg = $("#nepal");
     svg.setAttribute("viewBox", `0 0 ${outline.W} ${outline.H}`);
@@ -144,7 +146,7 @@
 
   /* ---------------- Emergency detection ---------------- */
   whenNear($("#emergency"), async () => {
-    const d = await getJSON("data/emergency.json");
+    const d = await getJSON(ROOT + "data/emergency.json");
     const task1 = d.models.filter((m) => m.task === "Task 1");
     const bestT = Math.max(...task1.filter((m) => m.kind === "transformer").map((m) => m.f1));
     const bestB = Math.max(...task1.filter((m) => m.kind === "baseline").map((m) => m.f1));
@@ -187,7 +189,7 @@
 
   /* ---------------- Chronic disease map ---------------- */
   whenNear($("#chronic"), async () => {
-    const [topo, data] = await Promise.all([getJSON("assets/us-counties.json"), getJSON("data/chronic.json")]);
+    const [topo, data] = await Promise.all([getJSON(ROOT + "assets/us-counties.json"), getJSON(ROOT + "data/chronic.json")]);
     const C = data.counties;
     const svg = $("#usmap"), tip = $("#tip"), wrap = $(".map-wrap");
     const counties = topojson.feature(topo, topo.objects.counties).features;
@@ -262,7 +264,7 @@
   // Sends the request to Muna's inbox through FormSubmit. The first request ever sent
   // makes FormSubmit email her an activation link; after she clicks it, requests arrive normally.
   const form = $("#cv-form"), note = $("#cv-note");
-  form.addEventListener("submit", async (e) => {
+  if (form) form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const f = new FormData(form);
     let bad = null;

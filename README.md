@@ -24,7 +24,9 @@ the link in it once and all later requests arrive normally.
 
 | What | File |
 | --- | --- |
-| Page text and project write-ups | `index.html` |
+| Home page (intro, project cards, about, papers, CV form) | `index.html` |
+| One page per project | `projects/*.html` |
+| Card pictures | `assets/cards/*.jpg` |
 | Styles | `css/site.css` |
 | Charts, map, live GitHub info, CV form | `js/site.js` |
 | Pizza sales dashboard | `lab/pizza/` |
